@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08080b">
+  <title>与 AI 协作后发现的一些问题 · Zhonghe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@300;400&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
+  <script>(function(){var s=localStorage.getItem("blog-theme");document.documentElement.dataset.theme=s==="light"?"light":"dark";})();</script>
+  <link rel="stylesheet" href="../site_overrides/static/atelier.css">
+</head>
+<body class="is-inner">
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+
+  <header class="atelier-header">
+    <a class="atelier-wordmark" href="home.html" aria-label="返回首页">Zhonghe</a>
+    <div class="atelier-header__right">
+      <nav class="atelier-nav" aria-label="主导航">
+        <a href="list.html">文章</a>
+        <a href="article.html" aria-current="page">关于</a>
+        <a href="https://github.com/Zhonghe-zhao" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="切换昼夜模式"><span class="theme-toggle__glyph" aria-hidden="true"></span></button>
+      <button class="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false"></button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-shell">
+      <article class="article">
+        <header class="article-head">
+          <h1>与 AI 协作后发现的一些问题</h1>
+          <div class="article-meta">
+            <time datetime="2026-10-07">2026.10.07</time>
+            <span>2,480 字</span>
+            <span>约 6 分钟</span>
+            <a href="https://github.com/Zhonghe-zhao/DailyBlog" rel="noopener noreferrer">GitHub Issue ↗</a>
+          </div>
+        </header>
+
+        <div class="article-stage">
+          <aside class="article-toc" aria-label="文章目录">
+            <p class="article-toc__title">目录</p>
+            <nav>
+              <a href="#premise">被默认接受的前提</a>
+              <a href="#rhythm">把时间还给思考</a>
+            </nav>
+          </aside>
+
+          <div class="article-column">
+            <div class="post-content">
+              <p>在过去半年的开发里，我越来越频繁地与 AI 一起写代码、拆需求、排查线上问题。效率确实大幅提升了，但也渐渐浮现出一些容易被忽略的盲区。</p>
+
+              <h2 id="premise">被默认接受的前提</h2>
+              <p>AI 很少主动质疑我给出的前提。只要我描述得足够笃定，它就会顺着那个方向给出结构完整、逻辑自洽的实现方案。真正危险的不是代码写错，而是我们在错误的方向上跑得太快。</p>
+
+              <blockquote>
+                <p>慢下来的那十分钟，往往省掉了后面一整晚的返工。</p>
+              </blockquote>
+
+              <pre><code>func observe(ctx context.Context, elapsed time.Duration) error {
+    return ctx.Err()
+}</code></pre>
+
+              <h2 id="rhythm">把时间还给思考</h2>
+              <p>后来我给自己立了一个小习惯：在让工具生成大量实现之前，先花十分钟把边界条件、数据流和最坏情况手写清楚。把思考的节奏握在自己手里，工具才真正成为延伸。</p>
+            </div>
+
+            <section class="article-colophon">
+              <img class="article-colophon__mark" src="../site_overrides/static/layers/accent-colophon.webp" alt="" aria-hidden="true">
+              <a href="https://github.com/Zhonghe-zhao/DailyBlog" rel="noopener noreferrer">去 GitHub Issue 中交流 ↗</a>
+            </section>
+
+            <nav class="post-nav" aria-label="相邻文章">
+              <a href="list.html">
+                <small>上一篇</small>
+                <span>← 从普通学历求职者的体感谈谈今年秋招的感受</span>
+              </a>
+              <a href="list.html">
+                <small>下一篇</small>
+                <span>切断网络的一天 →</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span class="site-footer__motto">Time has always been with me.</span>
+    <div class="site-footer__links">
+      <span>© 2025 Zhonghe</span>
+      <a href="https://github.com/Zhonghe-zhao" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="#">RSS</a>
+    </div>
+  </footer>
+
+  <script src="../site_overrides/static/atelier.js"></script>
+</body>
+</html>

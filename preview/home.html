@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08080b">
+  <title>Zhonghe · 首页预览</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@300;400&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
+  <script>(function(){var s=localStorage.getItem("blog-theme");document.documentElement.dataset.theme=s==="light"?"light":"dark";})();</script>
+  <link rel="stylesheet" href="../site_overrides/static/atelier.css">
+</head>
+<body class="is-home">
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+
+  <header class="atelier-header">
+    <a class="atelier-wordmark" href="home.html" aria-label="返回首页">Zhonghe</a>
+    <div class="atelier-header__right">
+      <nav class="atelier-nav" aria-label="主导航">
+        <a href="list.html">文章</a>
+        <a href="article.html">关于</a>
+        <a href="https://github.com/Zhonghe-zhao" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="切换昼夜模式"><span class="theme-toggle__glyph" aria-hidden="true"></span></button>
+      <button class="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false"></button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="cycle-stage" data-layers-base="../site_overrides/static/layers/">
+      <div class="photo-stage" aria-hidden="true">
+        <div class="photo-layer layer-paper layer-paper--night">
+          <img src="../site_overrides/static/layers/s1-scene-2720.webp" alt="">
+        </div>
+        <div class="photo-layer layer-paper layer-paper--day">
+          <img src="../site_overrides/static/layers/day-scene.webp" alt="">
+        </div>
+        <div class="photo-layer layer-day-shadow">
+          <img src="../site_overrides/static/layers/day-shadow.webp" alt="">
+        </div>
+        <div class="photo-layer layer-botanical" id="layer-sprout">
+          <img src="../site_overrides/static/layers/cycle-sprout.webp" alt="">
+        </div>
+        <div class="photo-layer layer-botanical" id="layer-bloom">
+          <img src="../site_overrides/static/layers/cycle-bloom.webp" alt="">
+        </div>
+        <div class="photo-layer layer-botanical" id="layer-wither">
+          <img src="../site_overrides/static/layers/cycle-wither.webp" alt="">
+        </div>
+        <div class="photo-layer layer-ground layer-ground--dormant" id="ground-dormant">
+          <img src="../site_overrides/static/layers/ground-dormant.webp" alt="">
+        </div>
+        <div class="photo-layer layer-ground layer-ground--lush" id="ground-lush">
+          <img src="../site_overrides/static/layers/ground-lush.webp" alt="">
+        </div>
+      </div>
+
+      <div class="ground-vignette" aria-hidden="true"></div>
+
+      <div class="title-stage">
+        <div class="title-block">
+          <p class="micro-index">Since MMXXV</p>
+          <h1 class="hero-title">TIME HAS<br><em>ALWAYS</em> BEEN<br>WITH ME.</h1>
+          <div class="hero-actions">
+            <a class="btn-atelier" href="list.html">进入文章 <span aria-hidden="true">──→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <canvas id="petal-canvas" aria-hidden="true"></canvas>
+    </section>
+  </main>
+
+  <script src="../site_overrides/static/atelier.js"></script>
+</body>
+</html>

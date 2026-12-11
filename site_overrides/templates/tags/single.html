@@ -1,20 +1,27 @@
 {% extends "index.html" %}
 
 {% block title %}{{ term.name }} · {{ config.extra.even_title }}{% endblock title %}
+{% block body_class %}is-inner{% endblock body_class %}
 
 {% block content %}
-<section class="term-head">
-  <a href="{{ get_url(path='tags') }}">← 返回索引</a>
-  <p class="ui-label">TOPIC / 主题</p>
-  <h1>{{ term.name }}</h1>
-</section>
-<section class="archive-list">
-  {% for page in term.pages %}
-  <article>
-    <time>{{ page.date | date(format="%Y.%m.%d", timezone="Asia/Shanghai") }}</time>
-    <h2><a href="{{ page.permalink }}">{{ page.title }}</a></h2>
-    <span>↗</span>
-  </article>
-  {% endfor %}
-</section>
+<div class="page-shell">
+  <header class="archive-hero">
+    <a class="term-head__back" href="{{ get_url(path='tags') }}">← 返回标签索引</a>
+    <h1>{{ term.name }}</h1>
+    <img class="archive-hero__accent" src="{{ get_url(path='layers/accent-archive.webp', trailing_slash=false) }}" alt="" aria-hidden="true">
+  </header>
+  <div class="posts-list">
+    {% for page in term.pages %}
+    <article class="posts-row">
+      <time datetime="{{ page.date }}">{{ page.date | date(format="%Y.%m.%d", timezone="Asia/Shanghai") }}</time>
+      <div class="posts-row__main">
+        <h2><a href="{{ page.permalink }}">{{ page.title }}</a></h2>
+      </div>
+      <div class="posts-row__side">
+        <a class="posts-row__arrow" href="{{ page.permalink }}" aria-label="阅读《{{ page.title }}》">↗</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
 {% endblock content %}

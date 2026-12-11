@@ -1,49 +1,11 @@
 {% import "og_macros.html" as og %}
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="{{ config.description }}"><meta name="theme-color" content="#0b0d10">
-  {{ og::opengraph() }}<title>{% block title %}{{ config.title }}{% endblock title %}</title>
-  {% if config.generate_feeds %}{% for feed in config.feed_filenames %}<link rel="alternate" type="application/rss+xml" title="RSS" href="{{ get_url(path=feed) | safe }}">{% endfor %}{% endif %}
-  <script>const savedTheme=localStorage.getItem("blog-theme");document.documentElement.dataset.theme=savedTheme==="dark"?"dark":"light";</script>
-  <link rel="stylesheet" href="{{ get_url(path="site.css", trailing_slash=false) }}"><link rel="stylesheet" href="{{ get_url(path="custom.css", trailing_slash=false) }}"><link rel="stylesheet" href="{{ get_url(path="redesign.css", trailing_slash=false) }}"><link rel="stylesheet" href="{{ get_url(path="personal.css", trailing_slash=false) }}">
-  {% block extra_head %}{% endblock extra_head %}
-</head>
-<body>
-  <div class="reading-progress" aria-hidden="true"><span></span></div><div class="site-grid" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="brand" href="{{ config.base_url }}"><span class="brand-copy"><strong>Zhonghe’s Blog</strong></span></a>
-    <button class="menu-toggle" type="button" aria-label="打开导航">菜单</button>
-    <nav class="site-nav" aria-label="主导航">{% for item in config.extra.even_menu %}<a href="{{ item.url | replace(from="$BASE_URL", to=config.base_url) }}">{{ item.name }}</a>{% endfor %}</nav>
-    <button class="theme-toggle" type="button" aria-label="切换颜色主题">◑</button>
-  </header>
-  <main id="main-content">{% block content %}
-    <section class="personal-hero">
-      <canvas class="letter-flow" aria-hidden="true"></canvas>
-      <div class="personal-hero__center">
-        <div class="avatar-orbit"><img src="{{ get_url(path='avatar.jpg') }}" alt="Zhonghe 的头像"></div>
-        <h1>时间伴我成长</h1>
-        <p class="personal-intro">只要你想，黑盒总有一天会被打开</p>
-        <nav class="personal-links" aria-label="个人链接"><a href="{{ config.extra.github_url }}">GitHub <span>↗</span></a></nav>
-      </div>
-    </section>
-  {% endblock content %}</main>
-  {% block footer %}{% endblock footer %}
-  <script src="{{ get_url(path="custom.js", trailing_slash=false) }}"></script><script src="{{ get_url(path="redesign.js", trailing_slash=false) }}"></script><script src="{{ get_url(path="personal.js", trailing_slash=false) }}"></script><script src="{{ get_url(path="sky.js", trailing_slash=false) }}"></script>{% block js_body %}{% endblock js_body %}
-</body></html>
-{# OLD TEMPLATE
-{% import "post_macros.html" as post_macros %}
-{% import "og_macros.html" as og %}
-
-<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="{{ config.description }}">
-  <meta name="theme-color" content="#f4efe5">
+  <meta name="theme-color" content="#08080b">
   {{ og::opengraph() }}
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   {% if config.generate_feeds %}
@@ -51,88 +13,91 @@
     <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ get_url(path=feed) | safe }}">
     {% endfor %}
   {% endif %}
-  <script>document.documentElement.dataset.theme=localStorage.getItem("blog-theme")||"auto";</script>
-  <link rel="stylesheet" href="{{ get_url(path="site.css", trailing_slash=false) }}">
-  <link rel="stylesheet" href="{{ get_url(path="custom.css", trailing_slash=false) }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@300;400&family=Plus+Jakarta+Sans:wght@400;500&display=swap">
+  <script>(function(){var s=localStorage.getItem("blog-theme");document.documentElement.dataset.theme=s==="light"?"light":"dark";})();</script>
+  <link rel="stylesheet" href="{{ get_url(path='atelier.css', trailing_slash=false) }}">
   {% block extra_head %}{% endblock extra_head %}
 </head>
-<body>
+<body class="{% block body_class %}is-home{% endblock body_class %}">
   <div class="reading-progress" aria-hidden="true"><span></span></div>
-  <div class="site-shell">
-    <header class="site-header">
-      <a class="brand" href="{{ config.base_url }}" aria-label="返回首页">
-        <span class="brand-mark">Z</span>
-        <span>{{ config.extra.even_title }}</span>
-      </a>
-      <nav class="site-nav" aria-label="主导航">
+
+  <header class="atelier-header">
+    <a class="atelier-wordmark" href="{{ config.base_url }}" aria-label="返回首页">{{ config.extra.even_title }}</a>
+    <div class="atelier-header__right">
+      <nav class="atelier-nav" aria-label="主导航">
         {% for item in config.extra.even_menu %}
-        <a href="{{ item.url | replace(from="$BASE_URL", to=config.base_url) }}">{{ item.name }}</a>
+        <a href="{{ item.url | replace(from='$BASE_URL', to=config.base_url) }}">{{ item.name }}</a>
         {% endfor %}
-      </nav>
-      <button class="theme-toggle" type="button" aria-label="切换深色模式" title="切换主题">◐</button>
-    </header>
-
-    <main id="main-content">
-      {% block content %}
-        {% if paginator.current_index == 1 %}
-        <section class="hero">
-          <p class="hero__eyebrow">{{ config.extra.hero_eyebrow }}</p>
-          <h1>{{ config.extra.hero_title }}</h1>
-          <p class="hero__subtitle">{{ config.extra.hero_subtitle }}</p>
-          <div class="hero__footer">
-            <span class="hero__motto">“{{ config.extra.motto }}”</span>
-            <span class="hero__count">始于 {{ config.extra.since_year }} · 持续更新</span>
-          </div>
-        </section>
-        <div class="section-heading">
-          <div>
-            <p class="section-heading__eyebrow">LATEST NOTES</p>
-            <h2>最近写下的</h2>
-          </div>
-          <button class="random-post" type="button">随机漫游 ↗</button>
-        </div>
+        {% if config.extra.github_url %}
+        <a href="{{ config.extra.github_url }}" rel="noopener noreferrer">GitHub</a>
         {% endif %}
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="切换昼夜模式"><span class="theme-toggle__glyph" aria-hidden="true"></span></button>
+      <button class="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false"></button>
+    </div>
+  </header>
 
-        <section class="post-grid" aria-label="文章列表">
-          {% for page in paginator.pages %}
-          {% if "TODO" not in page.taxonomies.tags and "Friends" not in page.taxonomies.tags and "Recommendations" not in page.taxonomies.tags and "About" not in page.taxonomies.tags and "Things" not in page.taxonomies.tags %}
-          <article class="post-card">
-            <div class="post-card__topline">
-              <time datetime="{{ page.date }}">{{ page.date | date(format="%Y.%m.%d") }}</time>
-              <span>{{ page.reading_time }} min</span>
-            </div>
-            <h2><a href="{{ page.permalink }}">{{ page.title }}</a></h2>
-            {% if page.summary %}<div class="post-card__summary">{{ page.summary | safe }}</div>{% endif %}
-            {% if page.taxonomies.tags %}
-            <div class="post-card__tags">
-              {% for tag in page.taxonomies.tags | slice(end=3) %}
-              <a href="{{ get_taxonomy_url(kind="tags", name=tag) }}">{{ tag }}</a>
-              {% endfor %}
-            </div>
-            {% endif %}
-            <a class="post-card__arrow" href="{{ page.permalink }}" aria-label="阅读《{{ page.title }}》">↗</a>
-          </article>
-          {% endif %}
-          {% endfor %}
-        </section>
+  <main id="main-content">
+    {% block content %}
+    <section class="cycle-stage" data-layers-base="{{ config.base_url | trim_end_matches(pat='/') }}/layers/">
+      <div class="photo-stage" aria-hidden="true">
+        <div class="photo-layer layer-paper layer-paper--night">
+          <img src="{{ get_url(path='layers/s1-scene-2720.webp', trailing_slash=false) }}" alt="">
+        </div>
+        <div class="photo-layer layer-paper layer-paper--day">
+          <img src="{{ get_url(path='layers/day-scene.webp', trailing_slash=false) }}" alt="">
+        </div>
+        <div class="photo-layer layer-day-shadow">
+          <img src="{{ get_url(path='layers/day-shadow.webp', trailing_slash=false) }}" alt="">
+        </div>
+        <div class="photo-layer layer-botanical" id="layer-sprout">
+          <img src="{{ get_url(path='layers/cycle-sprout.webp', trailing_slash=false) }}" alt="">
+        </div>
+        <div class="photo-layer layer-botanical" id="layer-bloom">
+          <img src="{{ get_url(path='layers/cycle-bloom.webp', trailing_slash=false) }}" alt="">
+        </div>
+        <div class="photo-layer layer-botanical" id="layer-wither">
+          <img src="{{ get_url(path='layers/cycle-wither.webp', trailing_slash=false) }}" alt="">
+        </div>
+        <div class="photo-layer layer-ground layer-ground--dormant" id="ground-dormant">
+          <img src="{{ get_url(path='layers/ground-dormant.webp', trailing_slash=false) }}" alt="">
+        </div>
+        <div class="photo-layer layer-ground layer-ground--lush" id="ground-lush">
+          <img src="{{ get_url(path='layers/ground-lush.webp', trailing_slash=false) }}" alt="">
+        </div>
+      </div>
 
-        <nav class="pagination" aria-label="翻页">
-          {% if paginator.previous %}<a class="previous" href="{{ paginator.previous }}">← 新一些</a>{% endif %}
-          <span>第 {{ paginator.current_index }} / {{ paginator.total_pages }} 页</span>
-          {% if paginator.next %}<a class="next" href="{{ paginator.next }}">更早的 →</a>{% endif %}
-        </nav>
-      {% endblock content %}
-    </main>
+      <div class="ground-vignette" aria-hidden="true"></div>
 
-    {% block footer %}
-    <footer class="site-footer">
-      <p>{{ config.extra.motto }}</p>
-      <div><span>© {{ config.extra.since_year }}—Now Zhonghe</span><a href="{{ config.extra.github_url }}">GitHub ↗</a><a href="{{ get_url(path="rss.xml") }}">RSS</a></div>
-    </footer>
-    {% endblock footer %}
-  </div>
-  <script src="{{ get_url(path="custom.js", trailing_slash=false) }}"></script>
+      <div class="title-stage">
+        <div class="title-block">
+          <p class="micro-index">Since MMXXV</p>
+          <h1 class="hero-title">TIME HAS<br><em>ALWAYS</em> BEEN<br>WITH ME.</h1>
+          <div class="hero-actions">
+            <a class="btn-atelier" href="{{ get_url(path='posts/') }}">进入文章 <span aria-hidden="true">──→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <canvas id="petal-canvas" aria-hidden="true"></canvas>
+    </section>
+    {% endblock content %}
+  </main>
+
+  {% block footer %}
+  <footer class="site-footer">
+    <span class="site-footer__motto">{{ config.extra.motto }}</span>
+    <div class="site-footer__links">
+      <span>© {{ config.extra.since_year }} {{ config.extra.even_title }}</span>
+      <a href="{{ config.extra.github_url }}" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="{{ get_url(path='rss.xml') }}">RSS</a>
+    </div>
+  </footer>
+  {% endblock footer %}
+
+  <script src="{{ get_url(path='atelier.js', trailing_slash=false) }}"></script>
   {% block js_body %}{% endblock js_body %}
 </body>
 </html>
-#}
