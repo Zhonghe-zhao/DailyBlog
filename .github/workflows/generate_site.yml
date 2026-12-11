@@ -41,6 +41,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: read
       id-token: write
       pages: write
@@ -81,6 +82,24 @@ jobs:
           # Upload dist repository
           name: pages-artifact
           path: 'output/public'
+      - name: Wait for Pages artifact
+        run: |
+          for attempt in {1..10}; do
+            if artifact_count=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" --jq '[.artifacts[] | select(.name == "pages-artifact")] | length'); then
+              if [[ "$artifact_count" -gt 0 ]]; then
+                echo "Pages artifact is available."
+                exit 0
+              fi
+            else
+              echo "Could not read artifact metadata (attempt ${attempt}/10)."
+            fi
+            echo "Pages artifact is not available yet (attempt ${attempt}/10)."
+            if [[ "$attempt" -lt 10 ]]; then
+              sleep 5
+            fi
+          done
+          echo "::error::Pages artifact was not available after 50 seconds."
+          exit 1
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
